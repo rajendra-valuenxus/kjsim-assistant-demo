@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KJSIM admissions assistant: a ValueNexus demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- ValueNexus demo page for the KJSIM admissions assistant (3 Dec 2026). Brand tokens: exec-deliverables brand.json v1.2.0
+     (colour and type still PROPOSAL). The assistant is the live one: it calls the ValueNexus demo org straight from the browser. -->
+<style>
+  :root { --ink: #0B0B0C; --text: #2A2A2E; --grey: #6C6C70; --faint: #E7E7E3; --panel: #F4F4F1;
+          --ikb: #002FA7; --ikbdk: #00238A; --amber: #E8890C; --amberT: #FBEFDD; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #fff; color: var(--text); font: 400 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .strip { background: var(--ink); color: #fff; font-size: 14px; line-height: 1.4; padding: 10px 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+  .col { max-width: 640px; }
+  header { padding: 28px 0 8px; }
+  header img { display: block; height: 30px; width: auto; }
+  h1 { font: 600 52px/1.04 Fraunces, Georgia, serif; font-variation-settings: "opsz" 144; color: var(--ink); letter-spacing: -0.01em; margin: 40px 0 16px; }
+  .lede { font-size: 19px; line-height: 1.55; color: var(--text); margin: 0 0 24px; }
+  .start { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0 0 20px; }
+  .note { margin: 0 0 8px; padding: 12px 16px; background: var(--amberT); border-left: 3px solid var(--amber); color: var(--ink); font-size: 15px; line-height: 1.5; }
+  button { font: inherit; cursor: pointer; }
+  .go { min-height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: var(--ikb); color: #fff; font-weight: 600; font-size: 16px; }
+  .go:hover { background: var(--ikbdk); }
+  .try { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--ikb); border-radius: 8px; background: #fff; color: var(--ikb); font-weight: 600; font-size: 15px; }
+  .try:hover { background: var(--ikb); color: #fff; }
+  button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  h2 { font: 600 32px/1.15 Fraunces, Georgia, serif; font-variation-settings: "opsz" 72; color: var(--ink); margin: 0 0 8px; }
+  .steps { list-style: none; margin: 48px 0 0; padding: 0; border-top: 1px solid var(--faint); }
+  .steps li { display: grid; grid-template-columns: 64px 1fr; gap: 0 8px; padding: 28px 0; border-bottom: 1px solid var(--faint); }
+  .num { font: 500 30px/1 Fraunces, Georgia, serif; font-variation-settings: "opsz" 72; color: var(--ikb); padding-top: 2px; }
+  h3 { font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--ink); margin: 0 0 6px; }
+  .steps p { margin: 0 0 14px; }
+  .how { background: var(--panel); margin-top: 56px; padding: 48px 0 40px; }
+  .how dl { margin: 20px 0 0; }
+  .how .row { display: grid; grid-template-columns: 180px 1fr; gap: 4px 24px; padding: 16px 0; border-top: 1px solid var(--faint); }
+  .how dt { font-weight: 600; color: var(--ink); }
+  .how dd { margin: 0; }
+  footer { padding: 28px 0 120px; color: var(--grey); font-size: 14px; line-height: 1.5; }
+  footer p { margin: 0 0 6px; }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    header { padding-top: 22px; }
+    header img { height: 26px; }
+    h1 { font-size: 36px; margin-top: 28px; }
+    .lede { font-size: 17px; }
+    .steps { margin-top: 36px; }
+    .steps li { grid-template-columns: 44px 1fr; padding: 24px 0; }
+    .num { font-size: 24px; }
+    h2 { font-size: 26px; }
+    .how { margin-top: 40px; padding: 36px 0 28px; }
+    .how .row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap">Demo by ValueNexus for KJSIM. Not a KJSIM service.</div></div>
+
+<div class="wrap">
+  <header><img src="valuenexus-logo.png" alt="ValueNexus" width="155" height="30"></header>
+
+  <main class="col">
+    <h1>KJSIM admissions assistant</h1>
+    <p class="lede">Each blue button runs one feature on the live assistant. The assistant also opens from the red button at the bottom right.</p>
+    <div class="start">
+      <button class="go" type="button" data-run="open">Open the assistant</button>
+    </div>
+    <p class="note">Please type made-up names, mobile numbers and e-mail addresses. Use a new mobile number for each test enquiry. A repeated number adds a note to the earlier Lead. Details you send stay in the ValueNexus demo system.</p>
+
+    <ol class="steps">
+      <li><span class="num" aria-hidden="true">01</span><div>
+        <h3>Main menu</h3>
+        <p>The assistant greets the visitor for the time of day and offers eight topics. A Main menu button stays at the top of the chat.</p>
+        <button class="try" type="button" data-run="menu" >Show the main menu</button></div></li>
+      <li><span class="num" aria-hidden="true">02</span><div>
+        <h3>Next best actions</h3>
+        <p>Every reply ends with buttons for the likely next step. A visitor can move through the main topics without typing.</p>
+        <button class="try" type="button" data-tap="menu:fees" data-label="Fees and scholarships">Open Fees and scholarships</button></div></li>
+      <li><span class="num" aria-hidden="true">03</span><div>
+        <h3>Programme cards</h3>
+        <p>Explore programmes shows eight programme cards with photos. A tap on a card brings up a short summary and the questions students ask next.</p>
+        <button class="try" type="button" data-tap="menu:programmes" data-label="Explore programmes">Open Explore programmes</button></div></li>
+      <li><span class="num" aria-hidden="true">04</span><div>
+        <h3>Enquiry form in the chat</h3>
+        <p>Talk to admissions asks a few quick questions, then opens a short form inside the chat. Each enquiry becomes a Lead in Salesforce with a reference number. Fixed rules rate each Lead Hot, Warm or Cold. The AI model plays no part in the rating.</p>
+        <button class="try" type="button" data-tap="menu:talk" data-label="Talk to admissions">Open Talk to admissions</button></div></li>
+      <li><span class="num" aria-hidden="true">05</span><div>
+        <h3>When the assistant has no answer</h3>
+        <p>When the assistant has no answer, it says so. A visitor can then ask the admissions team to call back. Each call-back request becomes a Case in Salesforce.</p>
+        <button class="try" type="button" data-ask="Can I bring my pet dog to the hostel?">Ask about a pet dog in the hostel</button></div></li>
+      <li><span class="num" aria-hidden="true">06</span><div>
+        <h3>Check-in for a returning visitor</h3>
+        <p>A visitor who enquired before gives their mobile number. A one-time code confirms the number. The chat then joins their earlier enquiry. Ask the ValueNexus team for the demo code.</p>
+        <button class="try" type="button" data-tap="menu:checkin" data-label="Already enquired? Check in">Open Check in</button></div></li>
+    </ol>
+  </main>
+</div>
+
+<section class="how" aria-labelledby="how">
+  <div class="wrap"><div class="col">
+    <h2 id="how">How it works</h2>
+    <dl>
+      <div class="row"><dt>Salesforce</dt><dd>Enquiries arrive as Leads with the source KJSIM Website Bot. Call-back requests arrive as Cases. Salesforce keeps every chat with its transcript.</dd></div>
+      <div class="row"><dt>AI</dt><dd>Value Assistant, the ValueNexus AI service, writes each answer. All model calls pass through one gateway class in Salesforce.</dd></div>
+      <div class="row"><dt>Privacy</dt><dd>Phone numbers and e-mail addresses never reach the AI model. A visitor sees a consent notice before any form is sent.</dd></div>
+      <div class="row"><dt>Limits</dt><dd>One internet connection can start 20 chats an hour. All visitors together can start 60 chats an hour.</dd></div>
+      <div class="row"><dt>Access</dt><dd>The chat works with a keyboard alone. Screen readers announce each new reply. The layout fits a phone screen 320 pixels wide.</dd></div>
+    </dl>
+  </div></div>
+</section>
+
+<footer><div class="wrap"><div class="col">
+  <p>ValueNexus built this page and the assistant for a demo to K J Somaiya Institute of Management.</p>
+  <p>KJSIM's name, logo and page content belong to K J Somaiya Institute of Management.</p>
+</div></div></footer>
+
+<script>
+  // Try it buttons drive the live assistant through the hook its script adds (window.KjsimAssistant).
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button[data-run], button[data-ask], button[data-tap]');
+    var a = window.KjsimAssistant;
+    if (!b || !a) return;
+    if (b.dataset.run === 'open') a.open();
+    else if (b.dataset.run === 'menu') a.menu();
+    else if (b.dataset.ask) a.ask(b.dataset.ask);
+    else if (b.dataset.tap) a.tap(b.dataset.tap, b.dataset.label);
+  });
+</script>
+<script src="kjsim-bot.js" data-endpoint="https://aldenbridge-edu-dev-ed.develop.my.salesforce-sites.com/services/apexrest/kjsim/v1" data-demo="valuenexus" async></script>
+</body>
+</html>
